@@ -1,0 +1,82 @@
+
+def encrypt(text, key):
+    rail = [['\n' for i in range(len(text))]
+            for j in range(key)]
+
+    row = 0
+    direction = 1
+
+    for col in range(len(text)):
+        rail[row][col] = text[col]
+
+        if row == 0:
+            direction = 1
+        elif row == key - 1:
+            direction = -1
+
+        row += direction
+
+    cipher = ""
+    for i in range(key):
+        for j in range(len(text)):
+            if rail[i][j] != '\n':
+                cipher += rail[i][j]
+
+    return cipher
+
+
+def decrypt(cipher, key):
+    rail = [['\n' for i in range(len(cipher))]
+            for j in range(key)]
+
+    row = 0
+    direction = 1
+
+    # Mark the positions
+    for col in range(len(cipher)):
+        rail[row][col] = '*'
+
+        if row == 0:
+            direction = 1
+        elif row == key - 1:
+            direction = -1
+
+        row += direction
+
+    # Fill the rail matrix
+    index = 0
+    for i in range(key):
+        for j in range(len(cipher)):
+            if rail[i][j] == '*':
+                rail[i][j] = cipher[index]
+                index += 1
+
+    # Read the original text
+    result = ""
+    row = 0
+    direction = 1
+
+    for col in range(len(cipher)):
+        result += rail[row][col]
+
+        if row == 0:
+            direction = 1
+        elif row == key - 1:
+            direction = -1
+
+        row += direction
+
+    return result
+
+
+#main program
+plaintext = "INSTRUMENTS"
+key = 3
+
+ciphertext = encrypt(plaintext, key)
+decrypted_text = decrypt(ciphertext, key)
+
+print("Plaintext:", plaintext)
+print("Key:", key)
+print("Encrypted Text:", ciphertext)
+print("Decrypted Text:", decrypted_text)
